@@ -1,0 +1,14 @@
+# 依赖 / 构建产物
+deploy/
+*.exe
+
+# 本地调试与缓存
+.cache/
+work/
+
+# 字体仓库（单独仓库：Ali520Z/mayi-fonts）
+upload/
+
+# 系统文件
+.DS_Store
+Thumbs.db

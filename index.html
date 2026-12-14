@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090c">
+<title>码艺字体集 · 8144 款免费商用字体</title>
+<meta name="description" content="码艺字体集：8144 款商用免费字体，点开即预览，下载自动走最快 GitHub 镜像。">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  /* ================= 设计令牌 ================= */
+  :root {
+    --bg:#08090c; --panel:#0e1117; --panel-2:#13171f;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.14);
+    --ink:#eef0f5; --ink-2:#b7bdc9; --muted:#858c9b; --muted-2:#5d6472;
+    --accent:#ff4d4d; --accent-2:#ff8a3d; --accent-soft:rgba(255,77,77,.12);
+    --green:#3ddc97; --amber:#f5b74a; --red:#ff6b6b;
+    --topbar:56px; --filters:50px;
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+    --shadow:0 22px 55px rgba(0,0,0,.6);
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font:14px/1.55 -apple-system,"Segoe UI Variable Text","Segoe UI","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.locked { overflow:hidden; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; }
+  input, select, textarea { font:inherit; }
+  ::selection { background:rgba(255,77,77,.35); color:#fff; }
+  ::-webkit-scrollbar { width:10px; height:10px; }
+  ::-webkit-scrollbar-thumb { background:#20252f; border-radius:99px; border:3px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover { background:#2c323f; }
+  .wrap { max-width:1400px; margin:0 auto; padding:0 24px; }
+
+  /* ================= 顶栏 ================= */
+  .topbar { position:sticky; top:0; z-index:60; height:var(--topbar);
+    background:rgba(8,9,12,.86); backdrop-filter:blur(14px) saturate(150%);
+    border-bottom:1px solid var(--line); }
+  .bar { height:100%; display:flex; align-items:center; gap:16px; }
+  .brand { display:flex; align-items:center; gap:9px; flex:0 0 auto; }
+  /* 完整使用原图：只缩放不裁切，黑色底做成一枚小方牌 */
+  .logo { width:42px; height:42px; object-fit:contain; border-radius:9px; background:#000;
+    box-shadow:0 0 0 1px rgba(255,255,255,.09), 0 4px 16px rgba(255,60,60,.22); }
+  .brand b { font-size:15px; font-weight:650; letter-spacing:.01em; white-space:nowrap; }
+  .brand i { font:9px/1 var(--mono); letter-spacing:.2em; color:var(--muted-2);
+    font-style:normal; text-transform:uppercase; display:none; }
+  @media (min-width:560px) { .brand i { display:block; } }
+
+  .search { position:relative; flex:1 1 auto; max-width:640px; }
+  .search > svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted-2); pointer-events:none; }
+  .search input { width:100%; height:36px; padding:0 64px 0 35px; border-radius:10px;
+    background:rgba(255,255,255,.045); border:1px solid var(--line); color:var(--ink);
+    font-size:13px; outline:none; transition:.16s; }
+  .search input::placeholder { color:var(--muted-2); }
+  .search input:focus { background:rgba(255,255,255,.07); border-color:rgba(255,77,77,.45);
+    box-shadow:0 0 0 3px rgba(255,77,77,.12); }
+  .search kbd { position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    font:10px/1 var(--mono); color:var(--muted-2); border:1px solid var(--line-2);
+    border-radius:5px; padding:3px 5px; pointer-events:none; }
+  .search input:focus + kbd, .search.has-text kbd { display:none; }
+  .search-clear { position:absolute; right:6px; top:50%; transform:translateY(-50%);
+    width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted);
+    cursor:pointer; display:grid; place-items:center; }
+  .search-clear:hover { background:rgba(255,255,255,.08); color:var(--ink); }
+
+  .node-pill { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 10px;
+    border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.035);
+    font-size:12px; color:var(--ink-2); cursor:pointer; transition:.16s; white-space:nowrap; flex:0 0 auto; }
+  .node-pill:hover, .lang-pill:hover { background:rgba(255,255,255,.07); border-color:var(--line-2); }
+  .node-pill em { font-style:normal; font:10.5px/1 var(--mono); color:var(--muted); }
+  .lang-pill { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 10px;
+    border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.035);
+    font-size:12px; color:var(--ink-2); cursor:pointer; transition:.16s; white-space:nowrap; flex:0 0 auto; }
+  .lang-pill svg { color:var(--muted-2); }
+
+  /* ================= 多语言字体 ================= */
+  @font-face { font-family:'MaYiUG'; font-display:swap;
+    src:url('https://raw.githubusercontent.com/Ali520Z/mayi-fonts/main/fonts/UKIJ-Kufi-Chiwer-Regular.ttf') format('truetype');
+    /* 只接管阿拉伯字母（维吾尔文），拉丁字母/数字仍用系统字体，避免字体名被改成大写风格 */
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+  @font-face { font-family:'MaYiEN'; font-display:swap;
+    src:url('https://raw.githubusercontent.com/aoteman-123/free-font/main/docs/fonts/english/kode-mono/KodeMono-SemiBold.ttf') format('truetype'); }
+  html[lang="ug"] body { font-family:'MaYiUG','Microsoft YaHei',sans-serif; }
+  /* 维文 UI 字体只有常规字重，禁止浏览器合成粗体（会把笔画糊成一团） */
+  html[lang="ug"] * { font-synthesis:none; }
+  html[lang="ug"] input, html[lang="ug"] textarea, html[lang="ug"] select, html[lang="ug"] button,
+  html[lang="ug"] ::placeholder { font-family:'MaYiUG','Microsoft YaHei',sans-serif; }
+  html[lang="en"] body { font-family:'MaYiEN','Segoe UI',sans-serif; }
+  html[lang="ug"] .mono, html[lang="ug"] .sz, html[lang="ug"] kbd { font-family:'MaYiUG',var(--mono); }
+
+  /* ================= RTL ================= */
+  [dir="rtl"] .search > svg { left:auto; right:12px; }
+  [dir="rtl"] .search input { padding:0 35px 0 64px; }
+  [dir="rtl"] .search kbd { right:auto; left:10px; }
+  [dir="rtl"] .search-clear { right:auto; left:6px; }
+  [dir="rtl"] .poster .tip { right:auto; left:8px; }
+  [dir="rtl"] .fab { right:auto; left:20px; }
+  [dir="rtl"] .result { margin-left:0; margin-right:auto; }
+  [dir="rtl"] .m-close { margin-left:0; margin-right:auto; }
+  [dir="rtl"] .m-acts { margin-left:0; margin-right:auto; }
+  .dot { width:6px; height:6px; border-radius:50%; background:var(--green); flex:0 0 auto;
+    box-shadow:0 0 0 3px rgba(61,220,151,.15); }
+  .dot.warn { background:var(--amber); box-shadow:0 0 0 3px rgba(245,183,74,.16); }
+  .dot.bad { background:var(--red); box-shadow:0 0 0 3px rgba(255,107,107,.16); }
+  .dot.idle { background:var(--muted-2); box-shadow:none; }
+
+  /* ================= 分类条 ================= */
+  .filters { position:sticky; top:var(--topbar); z-index:50; height:var(--filters);
+    background:rgba(8,9,12,.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .filters-in { height:100%; display:flex; align-items:center; gap:14px; }
+  .chips { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 0; flex:1 1 auto; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { height:30px; padding:0 12px; border-radius:8px; border:1px solid transparent; background:transparent;
+    color:var(--ink-2); font-size:12.5px; cursor:pointer; white-space:nowrap; transition:.15s;
+    display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .chip:hover { background:rgba(255,255,255,.055); color:var(--ink); }
+  .chip.on { background:var(--accent-soft); color:#ffb9b9; border-color:rgba(255,77,77,.3); }
+  .chip b { font:10.5px/1 var(--mono); color:var(--muted-2); font-weight:500; }
+  .chip.on b { color:#ff9a9a; }
+  .result { margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap; flex:0 0 auto; }
+  .result b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+
+  /* ================= 简介 ================= */
+  .intro { padding:26px 0 18px; }
+  .intro h1 { margin:0 0 6px; font-size:23px; line-height:1.2; letter-spacing:-.02em; font-weight:680; }
+  .intro h1 .sep { color:var(--muted-2); margin:0 8px; font-weight:400; }
+  .intro p { margin:0; color:var(--muted); font-size:12.5px; }
+  .intro p b { color:var(--ink-2); font-weight:550; }
+
+  /* ================= 卡片 ================= */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:14px; padding-bottom:8px; }
+  .group-head { grid-column:1/-1; display:flex; align-items:baseline; gap:9px;
+    margin:22px 0 0; padding-bottom:9px; border-bottom:1px solid var(--line); }
+  .group-head:first-child { margin-top:2px; }
+  .group-head b { font-size:14px; font-weight:650; letter-spacing:.02em; }
+  .group-head em { font-style:normal; font-size:11px; color:var(--muted-2); }
+  .card { border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .card:hover { transform:translateY(-2px); border-color:var(--line-2); box-shadow:0 18px 36px rgba(0,0,0,.45); }
+  .poster { position:relative; display:block; width:100%; aspect-ratio:420/180; padding:0; border:0;
+    background:#0a0d13; overflow:hidden; cursor:pointer; }
+  .poster::before { content:""; position:absolute; inset:0;
+    background:linear-gradient(100deg,#0b0e14 30%,#141925 50%,#0b0e14 70%);
+    background-size:220% 100%; animation:shimmer 1.6s linear infinite; }
+  .poster.loaded::before, .poster.missing::before { display:none; }
+  @keyframes shimmer { to { background-position:-120% 0 } }
+  .poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transition:opacity .4s ease, transform .45s ease; }
+  .poster img.ready { opacity:1; }
+  .poster:hover img { transform:scale(1.03); }
+  .poster .fallback { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    padding:12px; font-size:12px; color:var(--muted-2); text-align:center; }
+  .poster.missing .fallback { display:flex; }
+  /* 自己仓库的字体：没有海报，用真字体现场渲染名字 */
+  .poster.live { display:flex; align-items:center; justify-content:center; text-align:center;
+    background:radial-gradient(360px 150px at 30% 0%, rgba(255,77,77,.13), transparent 70%), #0b0e14; }
+  .poster.live::before { display:none; }
+  .poster .live-name { position:relative; z-index:1; padding:12px 16px; color:#f2f4f8;
+    font-size:clamp(15px,1.5vw,21px); line-height:1.3; letter-spacing:.01em; word-break:break-word; }
+  .poster.live.loading .live-name { opacity:.42; }
+  .poster .tip { position:absolute; right:8px; bottom:8px; transform:translateY(5px);
+    height:24px; padding:0 9px; display:inline-flex; align-items:center; gap:5px;
+    border-radius:999px; background:rgba(8,10,14,.78); border:1px solid rgba(255,255,255,.16);
+    color:#e7ebf4; font-size:11px; opacity:0; transition:.2s; backdrop-filter:blur(8px); pointer-events:none; }
+  .poster:hover .tip, .poster:focus-visible .tip { opacity:1; transform:none; }
+  .card-body { padding:11px 12px 12px; }
+  .card-body h3 { margin:0 0 4px; font-size:14px; font-weight:600; letter-spacing:.002em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card-body h3 mark { background:rgba(255,138,61,.25); color:#ffcb9e; border-radius:3px; padding:0 1px; }
+  .meta { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted-2);
+    white-space:nowrap; overflow:hidden; }
+  .meta .d { width:2px; height:2px; border-radius:50%; background:currentColor; opacity:.6; flex:0 0 auto; }
+  .meta .sz { font-family:var(--mono); font-size:10.5px; }
+  .meta .sz { direction:ltr; unicode-bidi:isolate; }
+  .meta .lic.free { color:#7fe0b2; }
+  .meta .lic.ofl { color:#9db8ff; }
+  .meta .lic.gpl { color:#e3c07b; }
+  .acts { display:flex; gap:6px; margin-top:10px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    height:32px; padding:0 11px; border-radius:9px; border:1px solid var(--line);
+    background:rgba(255,255,255,.035); color:var(--ink-2); font-size:12.5px; font-weight:500;
+    cursor:pointer; transition:.15s; white-space:nowrap; }
+  .btn:hover { background:rgba(255,255,255,.08); color:var(--ink); border-color:var(--line-2); }
+  .btn.primary { border-color:transparent; color:#fff; font-weight:600;
+    background:linear-gradient(180deg,#ff5f5f,#e33636);
+    box-shadow:0 6px 16px rgba(227,54,54,.25), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn.primary:hover { filter:brightness(1.07); }
+  .acts .btn.primary { flex:1; }
+  .acts .btn[data-copy] { padding:0 9px; color:var(--muted); }
+  .acts .btn[data-copy]:hover { color:var(--ink); }
+  .acts .btn.icon { width:34px; flex:0 0 34px; padding:0; color:var(--muted); }
+  .acts .btn.icon:hover { color:var(--ink); }
+
+  .empty { grid-column:1/-1; text-align:center; padding:70px 20px; color:var(--muted); }
+  .empty b { display:block; color:var(--ink); font-size:15px; margin:12px 0 4px; }
+  .empty svg { color:var(--muted-2); }
+  .more { display:block; margin:18px auto 0; min-width:240px; height:38px; font-size:13px; }
+  .end { text-align:center; color:var(--muted-2); font-size:12px; padding:26px 0 10px; }
+  .sentinel { height:1px; }
+
+  /* ================= 菜单 / 弹窗 ================= */
+  .menu { position:fixed; z-index:90; padding:6px; border-radius:12px; border:1px solid var(--line-2);
+    background:rgba(14,17,23,.98); backdrop-filter:blur(16px); box-shadow:var(--shadow);
+    animation:pop .13s ease; max-height:min(70vh,520px); overflow:auto;
+    display:flex; flex-direction:column; gap:6px; }
+  @keyframes pop { from { opacity:0; transform:translateY(-4px) } }
+  .menu-item { display:flex; align-items:center; gap:8px; width:100%; height:36px; padding:0 9px;
+    border:0; border-radius:8px; background:transparent; color:var(--ink-2); font-size:12.5px;
+    cursor:pointer; text-align:left; }
+  .menu-item:hover { background:rgba(255,255,255,.07); color:var(--ink); }
+  .menu-item.on { color:#ffb9b9; background:var(--accent-soft); }
+  .menu-item span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ug-label { font-family:'MaYiUG','Microsoft YaHei',sans-serif; font-size:13.5px; }
+  .menu-item em { margin-left:auto; font:10.5px/1 var(--mono); color:var(--muted-2); font-style:normal; }
+  .menu-sep { height:1px; margin:5px 4px; background:var(--line); }
+  .menu-note { padding:7px 9px 5px; font-size:10.5px; color:var(--muted-2); }
+
+  .modal { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .modal-mask { position:absolute; inset:0; background:rgba(3,4,6,.76); backdrop-filter:blur(10px); animation:fade .18s ease; }
+  @keyframes fade { from { opacity:0 } }
+  .modal-panel { position:relative; width:min(760px,100%); max-height:calc(100vh - 40px);
+    display:flex; flex-direction:column; border-radius:18px; overflow:hidden;
+    border:1px solid var(--line-2); background:linear-gradient(180deg,#10141b,#0a0c11);
+    box-shadow:var(--shadow); animation:rise .22s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity:0; transform:translateY(12px) scale(.99) } }
+  .m-bar { height:2px; background:rgba(255,255,255,.06); }
+  .m-bar i { display:block; height:100%; width:0;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .18s ease; }
+  .m-bar.done { opacity:0; transition:opacity .4s ease .2s; }
+  .m-head { display:flex; align-items:center; gap:12px; padding:16px 18px 12px; }
+  .m-thumb { width:86px; height:37px; border-radius:7px; object-fit:cover; background:#0a0d13;
+    border:1px solid var(--line); flex:0 0 auto; }
+  .m-title { min-width:0; }
+  .m-title b { display:block; font-size:16px; font-weight:650; letter-spacing:-.01em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .m-meta { display:flex; gap:6px; font-size:11.5px; color:var(--muted-2); margin-top:3px; }
+  .m-close { margin-left:auto; width:32px; height:32px; border-radius:9px; border:1px solid var(--line);
+    background:rgba(255,255,255,.03); color:var(--muted); display:grid; place-items:center; cursor:pointer; }
+  .m-close:hover { color:var(--ink); background:rgba(255,255,255,.07); }
+  .m-sample { padding:2px 18px 10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .m-sample input { flex:1 1 240px; height:34px; padding:0 11px; border-radius:9px;
+    border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink);
+    font-size:12.5px; outline:none; }
+  .m-sample input:focus { border-color:rgba(255,77,77,.45); box-shadow:0 0 0 3px rgba(255,77,77,.1); }
+  .m-sample .chip { height:26px; padding:0 9px; border:1px solid var(--line); border-radius:999px; font-size:11.5px; }
+  .m-stage { flex:1 1 auto; margin:0 18px; min-height:190px; max-height:42vh; overflow:auto;
+    border-radius:12px; border:1px solid var(--line); padding:24px 22px;
+    background:radial-gradient(460px 200px at 25% 0%, rgba(255,77,77,.09), transparent 70%), #0a0d13;
+    font-size:clamp(26px,4.2vw,38px); line-height:1.42; letter-spacing:.02em;
+    white-space:pre-wrap; word-break:break-word; }
+  .m-stage.loading { color:var(--muted-2); font-size:14px; letter-spacing:0; }
+  .m-foot { display:flex; align-items:center; gap:10px; padding:14px 18px 16px; }
+  .m-status { font-size:11.5px; color:var(--muted-2); min-width:0; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap; }
+  .m-status.err { color:var(--red); }
+  .m-acts { margin-left:auto; display:flex; gap:8px; flex:0 0 auto; }
+
+  /* ================= 使用须知 ================= */
+  .notice-panel { width:50vw; max-width:900px; min-width:460px; }
+  .n-head { display:flex; align-items:center; gap:10px; padding:24px 28px 14px; }
+  .n-head b { font-size:19px; font-weight:650; letter-spacing:.01em; }
+  .n-badge { font-size:10.5px; color:#ffb9b9; background:var(--accent-soft);
+    border:1px solid rgba(255,77,77,.32); padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .n-body { padding:0 28px; font-size:14.5px; line-height:1.9; color:var(--ink-2);
+    max-height:52vh; overflow:auto; }
+  .n-body p { margin:0 0 14px; }
+  .n-body p:last-child { margin-bottom:0; }
+  .n-item { display:flex; gap:12px; align-items:flex-start; }
+  .n-ico { flex:0 0 30px; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    border:1px solid var(--line); background:rgba(255,255,255,.04); margin-top:1px; }
+  .n-ico svg { width:16px; height:16px; }
+  .n-ico.warn { color:#f5b74a; background:rgba(245,183,74,.10); border-color:rgba(245,183,74,.26); }
+  .n-ico.ok { color:#3ddc97; background:rgba(61,220,151,.10); border-color:rgba(61,220,151,.26); }
+  .n-ico.no { color:#ff6b6b; background:rgba(255,107,107,.10); border-color:rgba(255,107,107,.28); }
+  .n-ico.love { color:#ff9db8; background:rgba(255,157,184,.10); border-color:rgba(255,157,184,.26); }
+  .n-txt { flex:1; min-width:0; }
+  .n-item b { display:inline-block; margin-right:10px; color:#ffb9b9; font-weight:650; }
+  [dir="rtl"] .n-body { line-height:2.15; }
+  .n-foot { display:flex; align-items:center; gap:14px; margin-top:18px; padding:16px 28px 20px;
+    border-top:1px solid var(--line); }
+  .n-sign { display:flex; flex-direction:column; gap:3px; font-size:12.5px; color:var(--muted); min-width:0; }
+  .n-sign b { font-weight:600; color:var(--ink-2); }
+  .n-sign a { color:var(--accent); text-decoration:none; }
+  .n-sign a:hover { text-decoration:underline; }
+  @media (max-width:900px) { .notice-panel { width:calc(100vw - 32px); min-width:0; } }
+  .n-foot .btn { margin-left:auto; flex:0 0 auto; height:36px; padding:0 18px; font-size:13px; }
+  [dir="rtl"] .n-foot .btn { margin-left:0; margin-right:auto; }
+
+  /* ================= 提示 / 回顶 ================= */
+  .toast { position:fixed; left:50%; bottom:24px; z-index:95; transform:translate(-50%,14px);
+    display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px;
+    background:rgba(16,20,27,.97); border:1px solid var(--line-2); box-shadow:var(--shadow);
+    font-size:12.5px; opacity:0; pointer-events:none; transition:.22s; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
+  .toast svg { color:var(--green); }
+
+  .fab { position:fixed; right:20px; bottom:20px; z-index:40; width:40px; height:40px; border:0;
+    border-radius:50%; cursor:pointer; opacity:0; transform:translateY(8px); transition:.22s;
+    background:conic-gradient(var(--accent) calc(var(--p,0) * 1%), rgba(255,255,255,.1) 0); }
+  .fab::before { content:""; position:absolute; inset:2px; border-radius:50%; background:#0c0f15; }
+  .fab svg { position:relative; z-index:1; color:var(--ink-2); }
+  .fab.show { opacity:1; transform:none; }
+
+  /* ================= 页脚 ================= */
+  .footer { border-top:1px solid var(--line); margin-top:34px; padding:22px 0 36px; }
+  .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:11.5px; color:var(--muted-2); }
+  .foot a { color:var(--ink-2); }
+  .foot a:hover { color:var(--accent); }
+
+  /* ================= 响应式 ================= */
+  @media (max-width:860px) {
+    .wrap { padding:0 16px; }
+    .topbar { position:static; height:auto; }
+    .bar { flex-wrap:wrap; padding:9px 0 10px; gap:9px; }
+    .brand b { font-size:14px; }
+    .logo { width:36px; height:36px; border-radius:8px; }
+    .search { order:3; flex:1 1 100%; max-width:none; }
+    .node-pill { margin-left:auto; }
+    .filters { top:0; }
+    .filters-in { gap:8px; }
+    .result { font-size:11px; }
+    .intro { padding:18px 0 14px; }
+    .intro h1 { font-size:20px; }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(156px,1fr)); gap:10px; }
+    .chips { -webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);
+      mask-image:linear-gradient(90deg,#000 90%,transparent); }
+    .card-body { padding:9px 10px 10px; }
+    .card-body h3 { font-size:12.5px; }
+    .meta { font-size:10.5px; gap:4px; }
+    .acts .btn { height:30px; font-size:11.5px; }
+    .acts .btn.icon { width:30px; flex-basis:30px; }
+    .modal { padding:10px; }
+    .m-stage { margin:0 12px; padding:18px; }
+    .m-head, .m-sample, .m-foot { padding-left:12px; padding-right:12px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+  @media (hover:none) {
+    .poster .tip { opacity:.95; transform:none; width:26px; height:26px; padding:0; justify-content:center; }
+    .poster .tip .txt { display:none; }
+  }
+  @media (max-width:480px) {
+    .acts { gap:5px; }
+    .acts .btn { padding:0 8px; }
+    .acts .btn[data-copy] .lbl { display:none; }
+    .acts .btn[data-copy] { width:28px; flex:0 0 28px; padding:0; }
+    .acts { flex-wrap:wrap; }
+    .acts .btn.primary { flex:1 1 100%; }
+  }
+  @media (max-width:600px) { .result { display:none; } }
+  @media (max-width:360px) { .acts .btn[data-copy] { display:none; } }
+  /* 英文/维文按钮更长：复制只留图标 */
+  html[lang="en"] .acts .btn[data-copy] .lbl,
+  html[lang="ug"] .acts .btn[data-copy] .lbl { display:none; }
+  html[lang="en"] .acts .btn[data-copy],
+  html[lang="ug"] .acts .btn[data-copy] { width:34px; flex:0 0 34px; padding:0; }
+</style>
+</head>
+<body>
+
+<!-- ================= 顶栏 ================= -->
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <img class="logo" src="assets/logo.png" alt="码艺字体集">
+      <b id="brandName">码艺字体集</b>
+      <i>MaYi Fonts</i>
+    </a>
+
+    <div class="search" id="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" data-i18n-ph="search_ph" placeholder="搜索字体，例如 霞鹜、Noto、手写" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <button class="search-clear" id="qclear" type="button" aria-label="清空搜索" hidden>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <button class="lang-pill" id="langBtn" type="button" title="Language">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>
+      <span id="langLabel">中文</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--muted-2)"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+
+    <button class="node-pill" id="nodeBtn" type="button" title="下载加速节点">
+      <span class="dot idle" id="nodeDot"></span>
+      <span id="nodeLabel">加速中</span>
+      <em id="nodeMs" dir="ltr">…</em>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--muted-2)"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= 分类 ================= -->
+<div class="filters">
+  <div class="wrap filters-in">
+    <div class="chips" id="chips" role="tablist" aria-label="字体分类"></div>
+    <div class="result" id="result">共 <b>0</b> 款</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 data-i18n-html="hero_title">码艺字体集<span class="sep">·</span>免费商用字体</h1>
+    <p id="lede">共 <b>8,144</b> 款字体，<b>11.3 GB</b>，全部可商用；点封面先预览，下载自动走最快的 GitHub 镜像。</p>
+  </section>
+
+  <div class="grid" id="list"></div>
+  <div class="sentinel" id="sentinel"></div>
+  <button class="btn more" id="more" type="button" hidden>加载更多</button>
+  <div class="end" id="end" hidden>已经到底啦</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <span id="footSrc"></span>
+    <span id="footMeta">—</span>
+  </div>
+</footer>
+
+<!-- ================= 预览 ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-mask" id="modalMask"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-bar"><i id="mBar"></i></div>
+    <div class="m-head">
+      <img class="m-thumb" id="mThumb" alt="">
+      <div class="m-title">
+        <b id="mTitle">字体</b>
+        <div class="m-meta"><span id="mCat">—</span><span>·</span><span id="mLic">—</span><span>·</span><span id="mSize" dir="ltr">—</span></div>
+      </div>
+      <button class="m-close" id="mClose" type="button" aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="m-sample">
+      <input id="mText" value="永和九年，岁在癸丑。Aa Bb 123" spellcheck="false" dir="auto">
+      <button class="chip" data-preset="永和九年，岁在癸丑。暮春之初，会于会稽山阴之兰亭。" type="button" data-i18n="preset_zh">中文</button>
+      <button class="chip" data-preset="The quick brown fox jumps over the lazy dog 0123456789" type="button" data-i18n="preset_en">英文</button>
+      <button class="chip" data-preset="天地玄黄 宇宙洪荒 日月盈昃 辰宿列张" type="button" data-i18n="preset_qzw">千字文</button>
+      <button class="chip" data-preset="پىروگرامما سەنئېىتى خەلقىمىزنىڭ پەخرى" type="button" data-i18n="preset_ug">维吾尔语</button>
+    </div>
+    <div class="m-stage" id="mStage">正在加载…</div>
+    <div class="m-foot">
+      <span class="m-status" id="mStatus">—</span>
+      <div class="m-acts">
+        <button class="btn" id="mCopy" type="button" data-i18n="modal_copy">复制原地址</button>
+        <a class="btn primary" id="mDownload" href="#" data-i18n="modal_download">下载字体</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 使用须知 ================= -->
+<div class="modal" id="notice" hidden>
+  <div class="modal-mask" id="noticeMask"></div>
+  <div class="modal-panel notice-panel" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+    <div class="n-head">
+      <b id="nTitle" data-i18n="notice_title">使用须知</b>
+      <span class="n-badge" data-i18n="notice_badge">公益 · 免费</span>
+    </div>
+    <div class="n-body" id="nBody">
+    <p class="n-item"><span class="n-ico warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span class="n-txt" data-i18n-html="notice_p1"></span></p>
+    <p class="n-item"><span class="n-ico ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span><span class="n-txt" data-i18n-html="notice_p2"></span></p>
+    <p class="n-item"><span class="n-ico no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span class="n-txt" data-i18n-html="notice_p3"></span></p>
+    <p class="n-item"><span class="n-ico love"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7Z"/></svg></span><span class="n-txt" data-i18n-html="notice_p4"></span></p>
+  </div>
+    <div class="n-foot">
+      <div class="n-sign">
+        <b data-i18n="notice_sign">码艺软件开发 · Alim:Jan</b>
+        <a href="mailto:3214180791@qq.com" dir="ltr">3214180791@qq.com</a>
+      </div>
+      <button class="btn primary" id="noticeOk" type="button" data-i18n="notice_ok">我已知晓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+  <span id="toastMsg">已复制</span>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="回到顶部">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="data/fonts.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.FONT_DATA;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ============================================================
+     多语言：只翻译页面固定文案（按钮、提示、页脚…），不动字体数据
+     ============================================================ */
+  var I18N = {
+    zh: {
+      langName: '中文', brand: '码艺字体集',
+      search_ph: '搜索字体，例如 霞鹜、Noto、手写',
+      hero_title: '码艺字体集<span class="sep">·</span>免费商用字体',
+      lede: '共 <b>{n}</b> 款字体，<b dir="ltr">{s} GB</b>，全部可商用；点封面先预览，下载自动走最快的 GitHub 镜像。',
+      all: '全部', cat_mine: '维吾尔语', cat_hei: '黑体', cat_song: '宋体', cat_kai: '楷体',
+      cat_art: '艺术', cat_hand: '手绘', cat_english: '英文', cat_google: 'Google', cat_other: '其它',
+      count: '共 <b>{n}</b> 款', more: '加载更多 · 已显示 {a} / {b}', end: '已经到底啦 · 共 {n} 款',
+      empty_title: '没有找到匹配的字体', empty_hint: '换个关键词，或者看看其他分类', clear_search: '清除搜索',
+      download: '下载', preview: '预览', copy: '复制', copy_addr: '复制原地址', click_preview: '点击预览',
+      lic_unknown: '授权未知', aria_preview: '预览 {name}', group_count: '{n} 款',
+      node_direct: '直连', node_accel: '加速', node_title: '下载节点：{host}',
+      node_note: '节点由网友公益维护，失效可换一个', node_retest: '重新测速', node_fastest: '选最快',
+      node_testing: '正在测速…', node_picked: '已自动选择最快节点', node_switch: '下载节点：{host}',
+      toast_copied: '已复制 GitHub 原地址', toast_manual: '请手动复制：',
+      modal_copy: '复制原地址', modal_download: '下载字体',
+      preset_zh: '中文', preset_en: '英文', preset_qzw: '千字文', preset_ug: '维吾尔语',
+      m_loading: '正在加载 {size} …', m_preparing: '准备中', m_downloading: '下载中 {p}% · {a} / {b}',
+      m_loaded: '已加载 · {size}，可以直接输入文字预览', m_failed: '加载失败',
+      m_ttc: '这个字体是 TTC 合集，浏览器无法在线预览，请直接下载使用。',
+      m_http: '文件读取失败（HTTP {code}），换个节点再试。', m_net: '网络中断，换个节点再试。',
+      footer_src: '字体来自 {src}，文件托管于 {repo}{mine}', footer_mine: '；我的字体托管于 {mine}',
+      footer_meta: '数据更新于 {date} · {n} 个加速节点', footer_bottom: '字体库 · 单页套壳 · 无框架、无追踪',
+      title: '码艺字体集 · {n} 款免费商用字体', no_data: '缺少数据文件，请先在项目目录运行 go run ./prep',
+      close: '关闭', back_top: '回到顶部',
+      notice_title: '使用须知', notice_badge: '公益 · 免费',
+            notice_p1: '<b>资源不保证</b>本站字体均来自互联网公开渠道，我们无法逐一核验文件是否完整、链接是否长期有效，也无法保证每款字体的商用授权范围；正式使用前请自行确认授权与文件可用性。',
+      notice_p2: '<b>完全免费</b>页面完全免费，不收费、不接广告、不做任何商业变现；下载直达字体文件本身，不设会员、不设积分，也不要求任何形式的回报。',
+      notice_p3: '<b>请勿打扰</b>请不要对本站发起攻击、恶意扫描或大规模抓取，也不要把加速节点当成免费 CDN 滥用；只有它保持稳定，普通人才能随时取用需要的字体。',
+      notice_p4: '<b>纯公益</b>页面的方向、策划、调试，以及维吾尔语字体的收集、分类和效果图制作，均由本人独立完成，没有组织或商业资助，纯属公益。',
+      notice_sign: '码艺软件开发-Alim:Jan', notice_ok: '我已知晓'
+    },
+    ug: {
+      langName: 'ئۇيغۇرچە', brand: 'پىروگرامما سەنئېىتى',
+      search_ph: 'خەت نۇسخىسىنى ئىزدەڭ، مەسىلەن Noto، قول خەت',
+      hero_title: 'پىروگرامما سەنئېىتى<span class="sep">·</span>ئەركىن سودا خېتى',
+      lede: '<b>{n}</b> خەت نۇسخىسى · <b dir="ltr">{s} GB</b> · ھەممىسى سودىدا ئىشلىتىشكە ئەركىن. مۇقاۋىنى چېكىپ ئالدىن كۆرۈڭ؛ چۈشۈرۈش ئەڭ تېز GitHub ئەينىكىدىن ئۆتىدۇ.',
+      all: 'ھەممىسى', cat_mine: 'ئۇيغۇرچە', cat_hei: 'قارا خەت', cat_song: 'سۇڭ خەت', cat_kai: 'كەي خەت',
+      cat_art: 'سەنئەت خەت', cat_hand: 'قول خەت', cat_english: 'ئىنگلىزچە', cat_google: 'Google', cat_other: 'باشقا',
+      count: '{n} خەت نۇسخىسى', more: 'تېخىمۇ كۆپ · {a} / {b}', end: 'ئاخىرى · جەمئىي {n} خەت نۇسخىسى',
+      empty_title: 'ماس كېلىدىغان خەت نۇسخىسى تېپىلمىدى', empty_hint: 'باشقا ئاچقۇچلۇق سۆز ياكى تۈرنى سىناڭ',
+      clear_search: 'ئىزدەشنى تازىلاش',
+      download: 'چۈشۈرۈش', preview: 'ئالدىن كۆرۈش', copy: 'كۆچۈرۈش', copy_addr: 'ئەسلى ئادرېسنى كۆچۈرۈش',
+      click_preview: 'چېكىپ ئالدىن كۆرۈڭ', lic_unknown: 'ئىجازەت نامەلۇم', aria_preview: 'ئالدىن كۆرۈش {name}',
+      group_count: '{n} خەت',
+      node_direct: 'بىۋاسىتە', node_accel: 'تېزلىتىش', node_title: 'چۈشۈرۈش تۈگۈنى: {host}',
+      node_note: 'تۈگۈنلەر ئىختىيارىي تەمىنلەنگەن؛ ئىشلىمىسە باشقىسىنى تاللاڭ', node_retest: 'قايتا سىناش',
+      node_fastest: 'ئەڭ تېز', node_testing: 'سىنىلىۋاتىدۇ…', node_picked: 'ئەڭ تېز تۈگۈن تاللاندى',
+      node_switch: 'تۈگۈن: {host}',
+      toast_copied: 'GitHub ئەسلى ئادرېسى كۆچۈرۈلدى', toast_manual: 'قولدا كۆچۈرۈڭ: ',
+      modal_copy: 'ئەسلى ئادرېسنى كۆچۈرۈش', modal_download: 'خەتنى چۈشۈرۈش',
+      preset_zh: 'خەنزۇچە', preset_en: 'ئىنگلىزچە', preset_qzw: 'مىڭ خەت', preset_ug: 'ئۇيغۇرچە',
+      m_loading: '{size} يۈكلىنىۋاتىدۇ …', m_preparing: 'تەييارلىنىۋاتىدۇ',
+      m_downloading: 'چۈشۈرۈلۈۋاتىدۇ {p}% · {a} / {b}',
+      m_loaded: 'يۈكلەندى · {size} — خەت كىرگۈزۈپ ئالدىن كۆرۈڭ', m_failed: 'يۈكلىيەلمىدى',
+      m_ttc: 'بۇ TTC توپلىمى، توركۆرگۈ ئالدىن كۆرسىتەلمەيدۇ؛ چۈشۈرۈپ ئىشلىتىڭ.',
+      m_http: 'ئوقۇش مەغلۇپ (HTTP {code})، باشقا تۈگۈننى سىناڭ.', m_net: 'تور ئۈزۈلدى، باشقا تۈگۈننى سىناڭ.',
+      footer_src: 'خەتلەر {src} دىن، ھۆججەتلەر {repo} دا{mine}', footer_mine: '؛ مېنىڭ خەتلىرىم {mine} دا',
+      footer_meta: 'يېڭىلانغان {date} · {n} تېزلىتىش تۈگۈنى', footer_bottom: 'خەت ئامبىرى · بىر بەت · رامكا يوق، ئىز يوق',
+      title: 'پىروگرامما سەنئېىتى · {n} ئەركىن سودا خېتى', no_data: 'سانلىق ھۆججەت يوق، ئاۋۋال go run ./prep نى ئىجرا قىلىڭ.',
+      close: 'تاقاش', back_top: 'ئۈستىگە قايتىش',
+      notice_title: 'ئىشلىتىش ئەسكەرتىشى', notice_badge: 'ئاممىۋى · ھەقسىز',
+            notice_p1: '<b>كاپالەت يوق</b>بۇ بەتتىكى خەتلەر ئاممىۋى تور مەنبەلىرىدىن توپلانغان. ھەر بىر ھۆججەتنىڭ تولۇقلىقى، ئۇلىنىشنىڭ ئۇزۇن مۇددەت ئىشلىشى ۋە سودا ئىجازىتى دائىرىسىگە كاپالەتلىك قىلالمايمىز؛ رەسمىي ئىشلىتىشتىن ئاۋۋال ئۆزىڭىز دەلىللەڭ.',
+      notice_p2: '<b>پۈتۈنلەي ھەقسىز</b>بۇ بەت پۈتۈنلەي ھەقسىز، ھەق ئالمايدۇ، ئېلان ئالمايدۇ ۋە سودا مەقسىتى يوق. چۈشۈرۈش بىۋاسىتە ھۆججەتكە يېتىپ بارىدۇ، ئەزالىق، نومۇر ياكى ھەق تۆلەش تەلەپ قىلىنمايدۇ.',
+      notice_p3: '<b>ئاۋارە قىلماڭ</b>بۇ بەتكە ھۇجۇم قىلماڭ، زىيانلىق سىكان ئېلىپ بارماڭ ياكى كۆپ مىقداردا تارتىۋالماڭ؛ تېزلىتىش تۈگۈنلىرىنى ھەقسىز CDN دەپ ئىشلەتمەڭ. مۇقىم تۇرسا، ھەممەيلەن خەت نۇسخىسىنى ئىشلىتەلەيدۇ.',
+      notice_p4: '<b>ئاممىۋى مەنپەئەت</b>بەتنىڭ يۆنىلىشى، پىلانلىنىشى، تەڭشىلىشى شۇنداقلا ئۇيغۇرچە خەتلەرنى يىغىش، تۈرگە ئايرىش ۋە ئۈنۈم رەسىملىرىنى ياساش مېنىڭ تەرىپىمدىن مۇستەقىل ئورۇندالغان، ھېچقانداق تەشكىلات ياكى سودا مەبلىغى يوق.',
+      notice_sign: 'پىروگرامما سەنئېىتى يۇمشاق دېتال-Alim:Jan', notice_ok: 'چۈشەندىم'
+    },
+    en: {
+      langName: 'English', brand: 'MaYi Fonts',
+      search_ph: 'Search fonts, e.g. Noto, handwriting',
+      hero_title: 'MaYi Fonts<span class="sep">·</span>Free Commercial Fonts',
+      lede: '<b>{n}</b> fonts · <b dir="ltr">{s} GB</b> · free for commercial use. Click a cover to preview; downloads use the fastest GitHub mirror.',
+      all: 'All', cat_mine: 'Uyghur', cat_hei: 'Hei', cat_song: 'Song', cat_kai: 'Kai',
+      cat_art: 'Art', cat_hand: 'Hand', cat_english: 'English', cat_google: 'Google', cat_other: 'Other',
+      count: '{n} fonts', more: 'Load more · {a} / {b}', end: "That's all · {n} fonts",
+      empty_title: 'No matching fonts', empty_hint: 'Try another keyword or category', clear_search: 'Clear search',
+      download: 'Download', preview: 'Preview', copy: 'Copy', copy_addr: 'Copy URL', click_preview: 'Click to preview',
+      lic_unknown: 'License unknown', aria_preview: 'Preview {name}', group_count: '{n} fonts',
+      node_direct: 'Direct', node_accel: 'Mirror', node_title: 'Download node: {host}',
+      node_note: 'Community-run mirrors; switch if one fails', node_retest: 'Test again', node_fastest: 'Fastest',
+      node_testing: 'Testing…', node_picked: 'Fastest mirror selected', node_switch: 'Node: {host}',
+      toast_copied: 'Original GitHub URL copied', toast_manual: 'Copy manually: ',
+      modal_copy: 'Copy original URL', modal_download: 'Download font',
+      preset_zh: 'Chinese', preset_en: 'English', preset_qzw: 'Qianziwen', preset_ug: 'Uyghur',
+      m_loading: 'Loading {size} …', m_preparing: 'Preparing', m_downloading: 'Downloading {p}% · {a} / {b}',
+      m_loaded: 'Loaded · {size} — type to preview', m_failed: 'Failed',
+      m_ttc: "This is a TTC collection; the browser can't preview it online — please download it.",
+      m_http: 'Read failed (HTTP {code}); try another node.', m_net: 'Network error; try another node.',
+      footer_src: 'fonts from {src}, files hosted on {repo}{mine}', footer_mine: '; my fonts hosted on {mine}',
+      footer_meta: 'Updated {date} · {n} mirrors', footer_bottom: 'Font library · single page · no framework, no tracking',
+      title: 'MaYi Fonts · {n} free commercial fonts', no_data: 'Missing data file. Run go run ./prep first.',
+      close: 'Close', back_top: 'Back to top',
+      notice_title: 'Please read', notice_badge: 'Free · Community',
+            notice_p1: '<b>No guarantee</b>All fonts are collected from public sources. We cannot verify every file, keep every link alive forever, or confirm each font commercial licensing — please check the licence and the file before you rely on it.',
+      notice_p2: '<b>Completely free</b>No fees, no ads, no monetisation of any kind. Downloads go straight to the font file — no accounts, no credits, no payment asked.',
+      notice_p3: '<b>Do not abuse</b>Please do not attack, scan or mass-scrape this site, and do not treat the mirrors as a free CDN. Stability is what keeps these fonts available to everyone.',
+      notice_p4: '<b>Non-profit</b>Direction, planning, debugging, and the collection, categorisation and poster design of all Uyghur fonts were done by me alone, with no organisation or commercial backing.',
+      notice_sign: 'MaYi Software-Alim:Jan', notice_ok: 'I understand'
+    }
+  };
+
+  var L = 'zh';
+  try { var sv = localStorage.getItem('mayi_lang'); if (sv && I18N[sv]) L = sv; } catch (e) {}
+  var bootParams = new URLSearchParams(location.search);
+  if (bootParams.get('lang') && I18N[bootParams.get('lang')]) L = bootParams.get('lang');
+
+  function t(k, p) {
+    var s = (I18N[L] && I18N[L][k] != null) ? I18N[L][k] : (I18N.zh[k] != null ? I18N.zh[k] : k);
+    if (p) for (var x in p) s = s.split('{' + x + '}').join(p[x]);
+    return s;
+  }
+
+  if (!D) {
+    $('list').innerHTML = '<div class="empty"><b>' + t('no_data') + '</b></div>';
+    return;
+  }
+
+  var PAGE = 60;
+  var S = { cat: 'all', q: '', node: '' };
+  var items = [], shown = 0, cur = null;
+
+  var list = $('list'), sentinel = $('sentinel'), qInput = $('q'), moreBtn = $('more'), endEl = $('end');
+
+  /* ---------- 工具 ---------- */
+  function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+  var SRC = D.sources || [{ id: 'main', base: D.rawBase, poster: D.posterBase, hub: D.hub, label: 'Free Font' }];
+  function srcOf(f) { return SRC[(f && f.src) || 0] || SRC[0]; }
+  function orig(f) { return srcOf(f).base + enc(f.p); }
+  function dl(f) { return (S.node ? 'https://' + S.node + '/' : '') + orig(f); }
+  var VQ = '?v=' + String(D.generated || '').replace(/[^0-9]/g, '').slice(0, 12);
+  function poster(f) { var s = srcOf(f); return s.poster ? s.poster + encodeURIComponent(f.n) + '-poster.jpg' + VQ : ''; }
+  function repoPoster(f) { return SRC[0].base + 'docs/images/' + encodeURIComponent(f.n) + '-poster.jpg'; }
+  function fkey(f) { return (f.src || 0) + '|' + f.p; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function size(n) {
+    if (!n) return '—';
+    var u = ['B', 'KB', 'MB', 'GB'], i = 0;
+    while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+    return (i ? n.toFixed(n >= 100 ? 0 : 1) : n) + ' ' + u[i];
+  }
+  function num(n) { return n.toLocaleString('en-US'); }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function hl(s) {
+    if (!S.q) return esc(s);
+    try { return esc(s).replace(new RegExp('(' + escRe(esc(S.q)) + ')', 'ig'), '<mark>$1</mark>'); }
+    catch (e) { return esc(s); }
+  }
+  var catName = {};
+  D.cats.forEach(function (c) { catName[c.k] = c.n; });
+  function catLabel(k) {
+    var v = t('cat_' + k);
+    return v === 'cat_' + k ? (catName[k] || k) : v;
+  }
+  function licKey(l) {
+    if (!l) return 'other';
+    if (l.indexOf('商免') >= 0) return 'free';
+    if (/^OFL|^MIT|^IPA/i.test(l)) return 'ofl';
+    if (/GPL/i.test(l)) return 'gpl';
+    return 'other';
+  }
+
+  /* ---------- 顶部信息 / 页脚 ---------- */
+  function renderHero() {
+    var total = 0;
+    D.fonts.forEach(function (f) { total += f.s; });
+    $('lede').innerHTML = t('lede', { n: num(D.fonts.length), s: (total / 1073741824).toFixed(1) });
+    $('brandName').textContent = t('brand');
+  }
+  function renderFooter() {
+    var src = '<a href="' + esc(D.source) + '" target="_blank" rel="noreferrer">font.ittools.cc</a>';
+    var repo = '<a href="' + esc(SRC[0].hub) + '" target="_blank" rel="noreferrer">GitHub</a>';
+    var mine = '';
+    if (SRC[1]) {
+      mine = t('footer_mine', { mine: '<a href="' + esc(SRC[1].hub) + '" target="_blank" rel="noreferrer">' +
+        esc(SRC[1].hub.replace(/^https:\/\/github\.com\//, '')) + '</a>' });
+    }
+    $('footSrc').innerHTML = esc(t('brand')) + ' · ' + t('footer_src', { src: src, repo: repo, mine: mine });
+    $('footMeta').textContent = t('footer_meta', { date: D.generated, n: D.nodes.length });
+  }
+  function renderStatic() {
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    [].forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    $('qclear').setAttribute('aria-label', t('clear_search'));
+    $('mClose').setAttribute('aria-label', t('close'));
+    $('fab').setAttribute('aria-label', t('back_top'));
+    $('langLabel').textContent = I18N[L].langName;
+    document.title = t('title', { n: num(D.fonts.length) });
+  }
+  function applyLang() {
+    var root = document.documentElement;
+    root.lang = L === 'ug' ? 'ug' : (L === 'en' ? 'en' : 'zh-CN');
+    root.dir = L === 'ug' ? 'rtl' : 'ltr';
+    renderStatic();
+    renderHero();
+    renderFooter();
+    buildChips();
+    setNodeUI();
+    reset();
+    if (!$('modal').hidden && cur) refreshModal();
+  }
+  function setLang(l) {
+    L = l;
+    try { localStorage.setItem('mayi_lang', l); } catch (e) {}
+    applyLang();
+  }
+
+  /* ---------- 分类 ---------- */
+  function buildChips() {
+    var counts = {};
+    D.fonts.forEach(function (f) { counts[f.c] = (counts[f.c] || 0) + 1; });
+    var html = '<button class="chip' + (S.cat === 'all' ? ' on' : '') + '" data-cat="all" role="tab">' +
+      t('all') + '<b>' + num(D.fonts.length) + '</b></button>';
+    D.cats.forEach(function (c) {
+      if (!counts[c.k]) return;
+      html += '<button class="chip' + (S.cat === c.k ? ' on' : '') + '" data-cat="' + c.k + '" role="tab">' +
+        esc(catLabel(c.k)) + '<b>' + num(counts[c.k] || 0) + '</b></button>';
+    });
+    $('chips').innerHTML = html;
+  }
+
+  /* ---------- 列表 ---------- */
+  function compute() {
+    var q = S.q.toLowerCase();
+    items = D.fonts.filter(function (f) {
+      if (S.cat !== 'all' && f.c !== S.cat) return false;
+      if (!q) return true;
+      return (f.n + ' ' + f.p + ' ' + (f.l || '')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  var I_COPY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 5.5V13a2 2 0 0 0 2 2h.5"/></svg>';
+  var I_DL = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>';
+  var I_EYE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  function card(f, i) {
+    var lk = licKey(f.l);
+    var pu = poster(f);
+    var live = !pu;
+    var media = live
+      ? '<span class="live-name">' + esc(f.n) + '</span>'
+      : '<img loading="lazy" decoding="async" alt="' + esc(f.n) + '" src="' + esc(pu) + '"' +
+        (f.pi ? ' data-repo="' + esc(repoPoster(f)) + '"' : '') + '>';
+    var face = (live && f.s <= 12 * 1024 * 1024)
+      ? ' data-face="' + (f.src || 0) + '|' + esc(f.p) + '" data-path="' + esc(f.p) + '" data-src="' + (f.src || 0) + '"'
+      : '';
+    return '<article class="card">' +
+      '<button class="poster' + (live ? ' live' : '') + '" type="button" data-try="' + i + '"' + face +
+        ' aria-label="' + esc(t('aria_preview', { name: f.n })) + '">' +
+        '<span class="fallback">' + esc(f.n) + '</span>' +
+        media +
+        '<span class="tip">' + I_EYE + '<span class="txt">' + esc(t('click_preview')) + '</span></span>' +
+      '</button>' +
+      '<div class="card-body">' +
+        '<h3 title="' + esc(f.n) + '">' + hl(f.n) + '</h3>' +
+        '<div class="meta"><span>' + esc(catLabel(f.c)) + '</span><span class="d"></span>' +
+          '<span class="sz" dir="ltr">' + size(f.s) + '</span><span class="d"></span>' +
+          '<span class="lic ' + lk + '">' + esc(f.l || t('lic_unknown')) + '</span></div>' +
+        '<div class="acts">' +
+          '<a class="btn primary" data-p="' + esc(f.p) + '" data-src="' + (f.src || 0) + '" href="' + esc(dl(f)) + '">' +
+            I_DL + esc(t('download')) + '</a>' +
+          '<button class="btn" type="button" data-try="' + i + '">' + esc(t('preview')) + '</button>' +
+          '<button class="btn" type="button" data-copy="' + esc(orig(f)) + '" title="' + esc(t('copy_addr')) +
+            '" aria-label="' + esc(t('copy_addr')) + '">' + I_COPY + '<span class="lbl">' + esc(t('copy')) + '</span></button>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function updateResult() {
+    $('result').innerHTML = t('count', { n: num(items.length) });
+  }
+
+  function batch() {
+    var next = items.slice(shown, shown + PAGE);
+    if (!next.length) {
+      if (shown === 0) {
+        list.innerHTML = '<div class="empty">' +
+          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>' +
+          '<b>' + esc(t('empty_title')) + '</b>' + esc(t('empty_hint')) +
+          '<div style="margin-top:16px"><button class="btn" id="resetBtn" type="button">' + esc(t('clear_search')) + '</button></div></div>';
+        var rb = $('resetBtn');
+        if (rb) rb.addEventListener('click', function () {
+          S.q = ''; qInput.value = ''; $('qclear').hidden = true;
+          $('search').classList.remove('has-text');
+          S.cat = 'all'; buildChips(); reset();
+        });
+        moreBtn.hidden = true; endEl.hidden = true;
+      }
+      return;
+    }
+    list.insertAdjacentHTML('beforeend', next.map(function (f, k) { return card(f, shown + k); }).join(''));
+    shown += next.length;
+    observeFaces();
+    updateResult();
+    var hasMore = shown < items.length;
+    moreBtn.hidden = !hasMore;
+    moreBtn.textContent = t('more', { a: num(shown), b: num(items.length) });
+    endEl.hidden = hasMore;
+    if (!hasMore) endEl.textContent = t('end', { n: num(items.length) });
+  }
+
+  function reset() {
+    compute();
+    list.innerHTML = '';
+    shown = 0;
+    updateResult();
+    if (S.cat === 'mine') { renderGrouped(); return; }
+    moreBtn.hidden = true;
+    endEl.hidden = true;
+    batch();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function vendorOf(f) {
+    if (f.src !== 1) return '';
+    if (/^ALKATIP/i.test(f.n)) return 'ALKATIP';
+    if (/^UKIJ/i.test(f.n)) return 'UKIJ';
+    return '其他';
+  }
+
+  function groupLabel(k) { return k === '其他' ? t('cat_other') : k; }
+
+  function renderGrouped() {
+    var buckets = { 'ALKATIP': [], 'UKIJ': [], '其他': [] };
+    var index = {};
+    items.forEach(function (f, i) { index[(f.src || 0) + '|' + f.p] = i; });
+    items.forEach(function (f) { buckets[vendorOf(f)].push(f); });
+    var html = '';
+    ['ALKATIP', 'UKIJ', '其他'].forEach(function (k) {
+      if (!buckets[k].length) return;
+      html += '<div class="group-head"><b>' + esc(groupLabel(k)) + '</b><em>' +
+        esc(t('group_count', { n: buckets[k].length })) + '</em></div>';
+      html += buckets[k].map(function (f) { return card(f, index[(f.src || 0) + '|' + f.p]); }).join('');
+    });
+    list.innerHTML = html;
+    shown = items.length;
+    moreBtn.hidden = true;
+    endEl.hidden = false;
+    endEl.textContent = t('end', { n: num(items.length) });
+    observeFaces();
+  }
+
+  /* ---------- 交互 ---------- */
+  var qt = null;
+  qInput.addEventListener('input', function () {
+    S.q = qInput.value.trim();
+    $('qclear').hidden = !S.q;
+    $('search').classList.toggle('has-text', !!S.q);
+    clearTimeout(qt);
+    qt = setTimeout(reset, 150);
+  });
+  $('qclear').addEventListener('click', function () {
+    qInput.value = ''; S.q = ''; $('qclear').hidden = true;
+    $('search').classList.remove('has-text');
+    reset(); qInput.focus();
+  });
+
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]'); if (!b) return;
+    S.cat = b.dataset.cat;
+    [].forEach.call($('chips').children, function (x) { x.classList.toggle('on', x.dataset.cat === S.cat); });
+    reset();
+  });
+
+  moreBtn.addEventListener('click', batch);
+
+  /* ---------- 图片 ---------- */
+  list.addEventListener('load', function (e) {
+    var img = e.target;
+    if (img.tagName !== 'IMG') return;
+    img.classList.add('ready');
+    var p = img.parentNode;
+    if (p) p.classList.add('loaded');
+  }, true);
+  list.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (img.dataset.fb !== '1' && img.dataset.repo) {
+      img.dataset.fb = '1';
+      img.src = img.dataset.repo;
+      return;
+    }
+    if (img.dataset.retry !== '1') {
+      img.dataset.retry = '1';
+      var u = img.src.split('?')[0];
+      setTimeout(function () { img.src = u + '?r=' + Date.now(); }, 700);
+      return;
+    }
+    var p = img.parentNode;
+    if (p) { p.classList.add('missing'); img.remove(); }
+  }, true);
+
+  /* ---------- 复制 / 活字预览 ---------- */
+  var toastTimer = null, faceFams = {}, faceJobs = {};
+  var faceIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      faceIO.unobserve(en.target);
+      ensureFace(en.target);
+    });
+  }, { rootMargin: '240px 0px' }) : null;
+
+  function observeFaces() {
+    if (!faceIO) return;
+    [].forEach.call(list.querySelectorAll('.poster[data-face]'), function (el) {
+      if (el.dataset.seen) return;
+      el.dataset.seen = '1';
+      faceIO.observe(el);
+    });
+  }
+  function ensureFace(el) {
+    var key = el.dataset.face;
+    if (faceFams[key]) { applyFace(el, faceFams[key]); return; }
+    if (faceJobs[key]) return;
+    faceJobs[key] = true;
+    el.classList.add('loading');
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', dl({ p: el.dataset.path, src: +el.dataset.src || 0 }), true);
+    xhr.responseType = 'blob';
+    xhr.onload = function () {
+      if (!(xhr.status >= 200 && xhr.status < 300)) { failFace(el); return; }
+      var fam = 'live_' + Math.random().toString(36).slice(2, 9);
+      new FontFace(fam, 'url(' + URL.createObjectURL(xhr.response) + ')').load().then(function (ff) {
+        document.fonts.add(ff);
+        faceFams[key] = fam;
+        applyFace(el, fam);
+      }).catch(function () { failFace(el); });
+    };
+    xhr.onerror = function () { failFace(el); };
+    xhr.send();
+  }
+  function applyFace(el, fam) {
+    el.classList.remove('loading');
+    el.classList.add('fonted');
+    var n = el.querySelector('.live-name');
+    if (n) n.style.fontFamily = '"' + fam + '", "PingFang SC", "Microsoft YaHei", sans-serif';
+  }
+  function failFace(el) {
+    el.classList.remove('loading');
+    el.classList.add('failed');
+  }
+
+  function toast(msg) {
+    $('toastMsg').textContent = msg;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast').classList.remove('show'); }, 1800);
+  }
+  function copyText(text) {
+    function ok() { toast(t('toast_copied')); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { prompt(t('toast_manual'), text); }
+      ta.remove();
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]');
+    if (c) { copyText(c.dataset.copy || c.getAttribute('data-copy')); return; }
+    var tr = e.target.closest('[data-try]');
+    if (tr) { openTry(items[+tr.dataset.try]); }
+  });
+
+  /* ---------- 节点 ---------- */
+  var testURL = (function () {
+    for (var i = 0; i < D.fonts.length; i++) if (D.fonts[i].pi) return repoPoster(D.fonts[i]);
+    return 'https://raw.githubusercontent.com/microsoft/vscode/main/resources/linux/code.png';
+  })();
+  function ping(v) {
+    return new Promise(function (resolve) {
+      var url = (v ? 'https://' + v + '/' : '') + testURL;
+      var t0 = performance.now(), img = new Image();
+      var timer = setTimeout(function () { img.src = ''; resolve(1e9); }, 3000);
+      img.onload = function () { clearTimeout(timer); resolve(Math.round(performance.now() - t0)); };
+      img.onerror = function () { clearTimeout(timer); resolve(1e9); };
+      img.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+    });
+  }
+  function dotClass(ms) { return ms < 600 ? '' : (ms < 1400 ? ' warn' : ' bad'); }
+  function setNodeUI() {
+    var n = null;
+    D.nodes.forEach(function (x) { if ((x.v || '') === S.node) n = x; });
+    $('nodeLabel').textContent = S.node ? t('node_accel') : t('node_direct');
+    $('nodeMs').textContent = n && n.ms && n.ms < 1e9 ? n.ms + 'ms' : '';
+    $('nodeDot').className = 'dot ' + (S.node ? dotClass((n && n.ms) || 900) : 'idle');
+    $('nodeBtn').title = t('node_title', { host: S.node || t('node_direct') }) +
+      (n && n.ms ? ' · ' + n.ms + 'ms' : '');
+  }
+  function applyNode() {
+    [].forEach.call(document.querySelectorAll('a[data-p]'), function (a) { a.href = dl({ p: a.dataset.p, src: +a.dataset.src || 0 }); });
+    setNodeUI();
+    if (cur) $('mDownload').href = dl(cur);
+  }
+  function chooseNode(force) {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('mayi_node') || 'null'); } catch (e) {}
+    if (!force && saved && Date.now() - saved.ts < 3600000) {
+      S.node = saved.v || '';
+      setNodeUI();
+      return Promise.resolve();
+    }
+    $('nodeMs').textContent = '…';
+    var cands = D.nodes.map(function (n) { return { v: n.v || '', p: ping(n.v || '') }; });
+    return Promise.all(cands.map(function (c) { return c.p; })).then(function (ms) {
+      var best = 0;
+      ms.forEach(function (m, i) { if (m < ms[best]) best = i; });
+      S.node = ms[best] >= 1e9 ? '' : cands[best].v;
+      if (ms[best] < 1e9) D.nodes.forEach(function (n) { if ((n.v || '') === S.node) n.ms = ms[best]; });
+      try { localStorage.setItem('mayi_node', JSON.stringify({ v: S.node, ts: Date.now() })); } catch (e) {}
+      applyNode();
+      if (ms[best] < 1e9) toast(t('node_picked'));
+    });
+  }
+  function nodeMenu(anchor) {
+    var arr = [{
+      label: t('node_retest'),
+      meta: t('node_fastest'),
+      pick: function () { toast(t('node_testing')); chooseNode(true); }
+    }, { sep: true }];
+    D.nodes.forEach(function (n) {
+      arr.push({
+        label: n.v || t('node_direct'),
+        meta: n.ms ? n.ms + 'ms' : '',
+        dot: n.v ? dotClass(n.ms || 900) : 'idle',
+        on: (n.v || '') === S.node,
+        pick: function () {
+          S.node = n.v || '';
+          try { localStorage.setItem('mayi_node', JSON.stringify({ v: S.node, ts: Date.now() })); } catch (e) {}
+          applyNode();
+          toast(t('node_switch', { host: n.v || t('node_direct') }));
+        }
+      });
+    });
+    openMenu(anchor, arr, t('node_note'));
+  }
+  $('nodeBtn').addEventListener('click', function (e) { nodeMenu(e.currentTarget); });
+
+  /* ---------- 语言 ---------- */
+  $('langBtn').addEventListener('click', function (e) {
+    openMenu(e.currentTarget, ['zh', 'ug', 'en'].map(function (k) {
+      return { label: I18N[k].langName, on: L === k, ug: k === 'ug', pick: function () { setLang(k); } };
+    }), '');
+  });
+
+  /* ---------- 菜单 ---------- */
+  var menuEl = null;
+  function closeMenu() {
+    if (menuEl) { menuEl.remove(); menuEl = null; }
+    document.removeEventListener('click', onDocDown, true);
+  }
+  function onDocDown(e) { if (menuEl && !menuEl.contains(e.target)) closeMenu(); }
+  function openMenu(anchor, arr, note) {
+    closeMenu();
+    var m = document.createElement('div');
+    m.className = 'menu';
+    m.innerHTML = arr.map(function (it, i) {
+      if (it.sep) return '<div class="menu-sep"></div>';
+      return '<button class="menu-item' + (it.on ? ' on' : '') + '" data-k="' + i + '">' +
+        (it.dot ? '<span class="dot ' + it.dot + '"></span>' : '') +
+        '<span' + (it.ug ? ' class="ug-label"' : '') + '>' + esc(it.label) + '</span>' +
+        (it.meta ? '<em>' + esc(it.meta) + '</em>' : '') +
+        '</button>';
+    }).join('') + (note ? '<div class="menu-note">' + esc(note) + '</div>' : '');
+    document.body.appendChild(m);
+    var r = anchor.getBoundingClientRect();
+    var w = Math.min(300, window.innerWidth - 24);
+    m.style.width = w + 'px';
+    m.style.top = Math.min(r.bottom + 8, window.innerHeight - 60) + 'px';
+    m.style.left = Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12)) + 'px';
+    menuEl = m;
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-k]');
+      if (!b) return;
+      var it = arr[+b.dataset.k];
+      if (it && it.pick) it.pick();
+      closeMenu();
+    });
+    setTimeout(function () { document.addEventListener('click', onDocDown, true); }, 0);
+  }
+
+  /* ---------- 预览 ---------- */
+  var cache = {}, xhr = null, curFamily = null;
+  var UY_TEXT = 'پىروگرامما سەنئېىتى خەلقىمىزنىڭ پەخرى';
+  var EN_TEXT = 'The quick brown fox jumps over the lazy dog 0123456789';
+
+  function defaultSample(f) {
+    if (f && f.c === 'mine') return UY_TEXT;
+    if (L === 'en') return EN_TEXT;
+    return '永和九年，岁在癸丑。Aa Bb 123';
+  }
+  function refreshModal() {
+    if (!cur) return;
+    $('mCat').textContent = catLabel(cur.c);
+    $('mLic').textContent = cur.l || t('lic_unknown');
+    if (curFamily) $('mStatus').textContent = t('m_loaded', { size: size(cur.s) });
+  }
+  function openTry(f) {
+    if (!f) return;
+    cur = f;
+    $('modal').hidden = false;
+    document.body.classList.add('locked');
+    $('mTitle').textContent = f.n;
+    $('mCat').textContent = catLabel(f.c);
+    $('mLic').textContent = f.l || t('lic_unknown');
+    $('mSize').textContent = size(f.s);
+    var th = $('mThumb'), pu = poster(f);
+    if (pu) {
+      th.style.visibility = '';
+      th.onerror = function () { this.style.visibility = 'hidden'; };
+      th.src = pu;
+    } else {
+      th.removeAttribute('src');
+      th.style.visibility = 'hidden';
+    }
+    $('mDownload').href = dl(f);
+    $('mCopy').dataset.copy = orig(f);
+    $('mText').value = defaultSample(f);
+    loadFont(f);
+    $('mClose').focus();
+  }
+  function setStage(text) { $('mStage').textContent = text; }
+  function bar(p) { $('mBar').style.width = Math.max(0, Math.min(100, p)) + '%'; }
+  function fail(msg) {
+    $('mStage').classList.add('loading');
+    $('mStage').textContent = msg;
+    $('mStatus').textContent = t('m_failed');
+    $('mStatus').className = 'm-status err';
+    bar(0);
+  }
+  function loadFont(f) {
+    if (cache[fkey(f)]) { useFamily(cache[fkey(f)], f); return; }
+    if (xhr) { try { xhr.abort(); } catch (e) {} xhr = null; }
+    curFamily = null;
+    $('mStage').style.fontFamily = '';
+    $('mStage').classList.add('loading');
+    $('mStage').textContent = t('m_loading', { size: size(f.s) });
+    $('mStatus').className = 'm-status';
+    $('mStatus').textContent = t('m_preparing');
+    var barWrap = $('mBar').parentNode;
+    barWrap.classList.remove('done');
+    barWrap.style.opacity = '';
+    bar(0);
+    tryLoad(dl(f), f, true);
+  }
+  function tryLoad(url, f, canFallback) {
+    xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = 'blob';
+    xhr.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      var p = e.loaded / e.total * 100;
+      bar(p);
+      $('mStatus').textContent = t('m_downloading', { p: Math.round(p), a: size(e.loaded), b: size(e.total) });
+    };
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        var blob = xhr.response;
+        var fam = 'mayi_font_' + Date.now();
+        var ff = new FontFace(fam, 'url(' + URL.createObjectURL(blob) + ')');
+        ff.load().then(function (loaded) {
+          document.fonts.add(loaded);
+          cache[fkey(f)] = fam;
+          useFamily(fam, f);
+        }).catch(function () {
+          fail(t('m_ttc'));
+        });
+      } else if (canFallback && S.node) {
+        tryLoad(orig(f), f, false);
+      } else {
+        fail(t('m_http', { code: xhr.status }));
+      }
+    };
+    xhr.onerror = function () {
+      if (canFallback && S.node) tryLoad(orig(f), f, false);
+      else fail(t('m_net'));
+    };
+    xhr.send();
+  }
+  function useFamily(fam, f) {
+    curFamily = fam;
+    $('mStage').classList.remove('loading');
+    setStage($('mText').value);
+    $('mStage').style.fontFamily = '"' + fam + '", "PingFang SC", "Microsoft YaHei", sans-serif';
+    $('mStatus').textContent = t('m_loaded', { size: size(f.s) });
+    $('mStatus').className = 'm-status';
+    bar(100);
+    setTimeout(function () { if (!$('modal').hidden) $('mBar').parentNode.classList.add('done'); }, 200);
+  }
+  function closeTry() {
+    if (xhr) { try { xhr.abort(); } catch (e) {} xhr = null; }
+    $('modal').hidden = true;
+    document.body.classList.remove('locked');
+    cur = null;
+  }
+  $('mClose').addEventListener('click', closeTry);
+  $('modalMask').addEventListener('click', closeTry);
+
+  /* ---------- 使用须知（进页面弹一次） ---------- */
+  function showNotice() {
+    $('notice').hidden = false;
+    document.body.classList.add('locked');
+    $('noticeOk').focus();
+  }
+  function closeNotice() {
+    $('notice').hidden = true;
+    if ($('modal').hidden) document.body.classList.remove('locked');
+  }
+  $('noticeOk').addEventListener('click', closeNotice);
+  $('noticeMask').addEventListener('click', closeNotice);
+
+  $('mText').addEventListener('input', function () { if (curFamily) setStage(this.value); });
+  [].forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+    b.addEventListener('click', function () {
+      $('mText').value = b.dataset.preset;
+      if (curFamily) setStage(b.dataset.preset);
+    });
+  });
+
+  /* ---------- 滚动 ---------- */
+  var fab = $('fab');
+  window.addEventListener('scroll', function () {
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    fab.style.setProperty('--p', (h > 0 ? st / h * 100 : 0).toFixed(1));
+    fab.classList.toggle('show', st > 480);
+  }, { passive: true });
+  fab.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- 快捷键 ---------- */
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '/' && !/INPUT|TEXTAREA/.test(tag)) { e.preventDefault(); qInput.focus(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qInput.focus(); }
+    if (e.key === 'Escape') {
+      if (!$('notice').hidden) { closeNotice(); return; }
+      if (!$('modal').hidden) closeTry();
+      closeMenu();
+      if (document.activeElement === qInput) qInput.blur();
+    }
+  });
+
+  /* ---------- 无限滚动 ---------- */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && shown < items.length) batch();
+    }, { rootMargin: '600px 0px' }).observe(sentinel);
+  }
+
+  /* ---------- 启动 ---------- */
+  if (bootParams.get('cat')) S.cat = bootParams.get('cat');
+  if (bootParams.get('q')) {
+    S.q = bootParams.get('q');
+    qInput.value = S.q; $('qclear').hidden = false; $('search').classList.add('has-text');
+  }
+  applyLang();
+  chooseNode(false);
+  setTimeout(showNotice, 250);
+  if (bootParams.get('try') !== null) {
+    var ix = parseInt(bootParams.get('try'), 10) || 0;
+    setTimeout(function () { if (items[ix]) openTry(items[ix]); }, 400);
+  }
+})();
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

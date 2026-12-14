@@ -1,0 +1,14 @@
+{
+  "repo": "your-name/your-fonts",
+  "branch": "main",
+  "dir": "fonts",
+  "label": "我的字体",
+  "license": "OFL-1.1",
+  "home": "https://github.com/your-name/your-fonts",
+  "names": {
+    "my-font-regular.ttf": "我的字体 Regular"
+  },
+  "licenses": {
+    "my-font-regular.ttf": "OFL-1.1"
+  }
+}
